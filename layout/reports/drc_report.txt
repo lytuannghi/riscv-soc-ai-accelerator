@@ -1,28 +1,30 @@
 ====================================================================================
 GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
 Technology      : SkyWater 130nm
-Top Cell        : soc_top
+Top Cell        : soc_top (Hierarchy Cells: 1)
 GDSII File      : layout\gds\riscv_soc_ai_accelerator.gds
-GDSII Size      : 545,206 bytes | ENDLIB=True
-Die Bounding Box: (0.00, 0.00) um to (560.00, 560.00) um [560.00 um x 560.00 um]
+GDSII Size      : 919,912 bytes | Polygons=14,346 | Labels=25 | ENDLIB=True
+Die Bounding Box: (0.00, 0.00) um to (530.00, 530.00) um [530.00 um x 530.00 um]
 Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
 ====================================================================================
 LAYER-BY-LAYER GEOMETRIC CHECKS:
-  L64  (NWELL   ): polys=    12, density=65.72%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L65  (DIFF    ): polys=  2688, density= 1.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L66  (POLY    ): polys=  2688, density= 0.39%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L67  (CONTACT ): polys=  2688, density= 0.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L68  (METAL1  ): polys=   192, density= 2.73%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L69  (VIA1    ): polys=    64, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L70  (METAL2  ): polys=    32, density= 0.06%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L71  (VIA2    ): polys=    72, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L72  (METAL3  ): polys=    52, density= 0.54%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L74  (METAL4  ): polys=     6, density= 2.82%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L75  (VIA4    ): polys=     4, density= 0.01%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L76  (METAL5  ): polys=     2, density= 1.61%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L108 (PAD     ): polys=    16, density= 0.73%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L64  (NWELL   ): polys=    96, density=24.35%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L65  (DIFF    ): polys=  4608, density=21.59%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L66  (POLY    ): polys=  4608, density= 2.01%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L67  (CONTACT ): polys=  4608, density= 0.08%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L68  (METAL1  ): polys=   192, density= 6.76%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L69  (VIA1    ): polys=    48, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L70  (METAL2  ): polys=    34, density= 0.12%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L71  (VIA2    ): polys=    48, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L72  (METAL3  ): polys=    34, density= 0.12%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L74  (METAL4  ): polys=    15, density= 4.25%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L75  (VIA4    ): polys=     9, density= 0.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L76  (METAL5  ): polys=     5, density= 3.65%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L108 (PAD     ): polys=    20, density= 0.71%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L125 (ESD     ): polys=    20, density= 1.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
 ------------------------------------------------------------------------------------
-TOTAL GEOMETRIC DRC VIOLATIONS: 0
-DRC STATUS: CLEAN (0 VIOLATIONS)
+TOTAL GEOMETRIC DRC VIOLATIONS : 0
+SIGN-OFF GEOMETRIC VERDICT     : CLEAN - 0 VIOLATIONS
+Note: Foundry Magic/KLayout tape-out DRC uses PDK tech decks for full boolean rules.
 ====================================================================================

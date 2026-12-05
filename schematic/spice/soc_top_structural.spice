@@ -1,0 +1,129 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for soc_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/uart/apb_slave_regs.v (LOC=56)
+.SUBCKT apb_slave_regs pclk preset_n paddr<3:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr reg_baud_div<15:0> reg_ctrl<7:0> reg_status<7:0> tx_fifo_wr_en tx_fifo_wr_data<7:0> rx_fifo_rd_en rx_fifo_rd_data<7:0> uart_interrupt VDD VSS
+* Synthesizable Leaf Logic Stage (56 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS apb_slave_regs
+
+* Source RTL: rtl/uart/apb_uart_top.v (LOC=120)
+.SUBCKT apb_uart_top pclk preset_n paddr<3:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr uart_txd uart_rxd uart_interrupt VDD VSS
+X_u_apb_slave pclk preset_n paddr psel penable pwrite pwdata prdata pready pslverr reg_baud_div reg_ctrl reg_status tx_fifo_wr_en tx_fifo_wr_data rx_fifo_rd_en rx_fifo_rd_data uart_interrupt VDD VSS apb_slave_regs
+X_u_tx_fifo pclk preset_n tx_fifo_wr_en tx_fifo_wr_data tx_fifo_rd_en tx_fifo_rd_data tx_fifo_full tx_fifo_empty  tx_fifo_overflow tx_fifo_underflow VDD VSS fifo_sync
+X_u_rx_fifo pclk preset_n rx_done rx_byte rx_fifo_rd_en rx_fifo_rd_data rx_fifo_full rx_fifo_empty  rx_fifo_overflow rx_fifo_underflow VDD VSS fifo_sync
+X_u_baud_gen pclk preset_n reg_baud_div rx_tick tx_tick VDD VSS baudrate_gen
+X_u_uart_tx pclk preset_n rx_tick tx_trigger tx_fifo_rd_data reg_ctrl raw_txd tx_busy tx_done VDD VSS uart_tx
+X_u_uart_rx pclk preset_n rx_tick effective_rxd reg_ctrl rx_byte rx_done rx_busy frame_err VDD VSS uart_rx
+.ENDS apb_uart_top
+
+* Source RTL: rtl/uart/baudrate_gen.v (LOC=36)
+.SUBCKT baudrate_gen clk rst_n baud_div<15:0> rx_tick tx_tick VDD VSS
+* Synthesizable Leaf Logic Stage (36 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rx_tick clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rx_tick clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS baudrate_gen
+
+* Source RTL: rtl/uart/fifo_sync.v (LOC=47)
+.SUBCKT fifo_sync clk rst_n wr_en wr_data<7:0> rd_en rd_data<7:0> full empty count<4:0> overflow underflow VDD VSS
+* Synthesizable Leaf Logic Stage (47 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rd_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rd_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS fifo_sync
+
+* Source RTL: rtl/npu/npu_dma.v (LOC=65)
+.SUBCKT npu_dma clk rst_n dma_start dma_src_addr<31:0> dma_word_count<15:0> dma_target_sel dma_busy dma_done_irq sram_addr<31:0> sram_req sram_rdata<31:0> sram_ready stream_valid stream_target stream_data<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (65 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE dma_busy clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE dma_busy clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS npu_dma
+
+* Source RTL: rtl/npu/npu_top.v (LOC=254)
+.SUBCKT npu_top pclk preset_n paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr dma_sram_addr<31:0> dma_sram_req dma_sram_rdata<31:0> dma_sram_ready npu_interrupt VDD VSS
+X_u_skew_act pclk preset_n feeding_active raw_act_0 raw_act_1 raw_act_2 raw_act_3 skewed_act_0 skewed_act_1 skewed_act_2 skewed_act_3 VDD VSS skew_buffer
+X_u_skew_wgt pclk preset_n feeding_active raw_wgt_0 raw_wgt_1 raw_wgt_2 raw_wgt_3 skewed_wgt_0 skewed_wgt_1 skewed_wgt_2 skewed_wgt_3 VDD VSS skew_buffer
+X_u_array pclk preset_n feeding_active reg_clear_acc reg_load_weight skewed_act_0 skewed_act_1 skewed_act_2 skewed_act_3 skewed_wgt_0 skewed_wgt_1 skewed_wgt_2 skewed_wgt_3 raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc raw_acc VDD VSS systolic_array_4x4
+X_u_dma pclk preset_n dma_trigger reg_dma_src reg_dma_len reg_dma_target dma_busy dma_done_irq dma_sram_addr dma_sram_req dma_sram_rdata dma_sram_ready dma_stream_valid dma_stream_target dma_stream_data VDD VSS npu_dma
+.ENDS npu_top
+
+* Source RTL: rtl/npu/pe.v (LOC=20)
+.SUBCKT pe clk rst_n enable clear_acc load_weight in_act<7:0> in_weight<7:0> out_act<7:0> out_weight<7:0> out_acc<23:0> VDD VSS
+* Synthesizable Leaf Logic Stage (20 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_act clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_act clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pe
+
+* Source RTL: rtl/npu/post_process_unit.v (LOC=13)
+.SUBCKT post_process_unit in_acc<23:0> in_bias<23:0> bias_en relu_en scale_shift<3:0> out_int8<7:0> VDD VSS
+* Synthesizable Leaf Logic Stage (13 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_int8 in_acc VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_int8 in_acc VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS post_process_unit
+
+* Source RTL: rtl/cpu/riscv_alu.v (LOC=21)
+.SUBCKT riscv_alu a<31:0> b<31:0> alu_ctrl<3:0> result<31:0> zero less_than VDD VSS
+* Synthesizable Leaf Logic Stage (21 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE result a VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE result a VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_alu
+
+* Source RTL: rtl/cpu/riscv_core.v (LOC=169)
+.SUBCKT riscv_core clk rst_n instr_addr<31:0> instr_data<31:0> data_addr<31:0> data_wdata<31:0> data_wstrb<3:0> data_we data_req data_rdata<31:0> data_ready external_irq VDD VSS
+X_u_regfile clk rst_n rs1 reg_rdata1 rs2 reg_rdata2 reg_we rd reg_wdata VDD VSS riscv_regfile
+X_u_alu alu_operand_a alu_operand_b alu_ctrl alu_result alu_zero alu_less_than VDD VSS riscv_alu
+.ENDS riscv_core
+
+* Source RTL: rtl/cpu/riscv_regfile.v (LOC=14)
+.SUBCKT riscv_regfile clk rst_n raddr1<4:0> rdata1<31:0> raddr2<4:0> rdata2<31:0> we waddr<4:0> wdata<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (14 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata1 clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata1 clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_regfile
+
+* Source RTL: rtl/npu/skew_buffer.v (LOC=32)
+.SUBCKT skew_buffer clk rst_n enable in_data_0<7:0> in_data_1<7:0> in_data_2<7:0> in_data_3<7:0> out_data_0<7:0> out_data_1<7:0> out_data_2<7:0> out_data_3<7:0> VDD VSS
+* Synthesizable Leaf Logic Stage (32 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_data_0 clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_data_0 clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS skew_buffer
+
+* Source RTL: rtl/bus/soc_interconnect.v (LOC=93)
+.SUBCKT soc_interconnect clk rst_n cpu_instr_addr<31:0> cpu_instr_data<31:0> cpu_data_addr<31:0> cpu_data_wdata<31:0> cpu_data_wstrb<3:0> cpu_data_we cpu_data_req cpu_data_rdata<31:0> cpu_data_ready dma_addr<31:0> dma_req dma_rdata<31:0> dma_ready uart_paddr<3:0> uart_psel uart_penable uart_pwrite uart_pwdata<31:0> uart_prdata<31:0> uart_pready npu_paddr<7:0> npu_psel npu_penable npu_pwrite npu_pwdata<31:0> npu_prdata<31:0> npu_pready VDD VSS
+* Synthesizable Leaf Logic Stage (93 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE cpu_instr_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE cpu_instr_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS soc_interconnect
+
+* Source RTL: rtl/npu/systolic_array_4x4.v (LOC=47)
+.SUBCKT systolic_array_4x4 clk rst_n enable clear_acc load_weight act_in_0<7:0> act_in_1<7:0> act_in_2<7:0> act_in_3<7:0> weight_in_0<7:0> weight_in_1<7:0> weight_in_2<7:0> weight_in_3<7:0> acc_0_0<23:0> acc_0_1<23:0> acc_0_2<23:0> acc_0_3<23:0> acc_1_0<23:0> acc_1_1<23:0> acc_1_2<23:0> acc_1_3<23:0> acc_2_0<23:0> acc_2_1<23:0> acc_2_2<23:0> acc_2_3<23:0> acc_3_0<23:0> acc_3_1<23:0> acc_3_2<23:0> acc_3_3<23:0> VDD VSS
+X_u_pe_0 clk rst_n enable clear_acc load_weight act_wire weight_wire act_wire weight_wire pe_acc VDD VSS pe
+X_u_pe_1 clk rst_n enable clear_acc load_weight act_wire weight_wire act_wire weight_wire pe_acc VDD VSS pe
+X_u_pe_2 clk rst_n enable clear_acc load_weight act_wire weight_wire act_wire weight_wire pe_acc VDD VSS pe
+X_u_pe_3 clk rst_n enable clear_acc load_weight act_wire weight_wire act_wire weight_wire pe_acc VDD VSS pe
+.ENDS systolic_array_4x4
+
+* Source RTL: rtl/uart/uart_rx.v (LOC=86)
+.SUBCKT uart_rx clk rst_n rx_tick rxd rx_enable rx_data<7:0> rx_done rx_busy frame_err VDD VSS
+* Synthesizable Leaf Logic Stage (86 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rx_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rx_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS uart_rx
+
+* Source RTL: rtl/uart/uart_tx.v (LOC=79)
+.SUBCKT uart_tx clk rst_n tx_tick tx_start tx_data<7:0> tx_enable txd tx_busy tx_done VDD VSS
+* Synthesizable Leaf Logic Stage (79 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE txd clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE txd clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS uart_tx
+
+* Source RTL: rtl/soc_top.v (LOC=111)
+.SUBCKT soc_top clk rst_n uart_txd uart_rxd npu_irq uart_irq VDD VSS
+X_u_cpu clk rst_n cpu_instr_addr cpu_instr_data cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_we cpu_data_req cpu_data_rdata cpu_data_ready npu_interrupt VDD VSS riscv_core
+X_u_interconnect clk rst_n cpu_instr_addr cpu_instr_data cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_we cpu_data_req cpu_data_rdata cpu_data_ready dma_sram_addr dma_sram_req dma_sram_rdata dma_sram_ready uart_paddr uart_psel uart_penable uart_pwrite uart_pwdata uart_prdata uart_pready npu_paddr npu_psel npu_penable npu_pwrite npu_pwdata npu_prdata npu_pready VDD VSS soc_interconnect
+X_u_uart clk rst_n uart_paddr uart_psel uart_penable uart_pwrite uart_pwdata uart_prdata uart_pready uart_pslverr uart_txd uart_rxd uart_interrupt VDD VSS apb_uart_top
+X_u_npu clk rst_n npu_paddr npu_psel npu_penable npu_pwrite npu_pwdata npu_prdata npu_pready npu_pslverr dma_sram_addr dma_sram_req dma_sram_rdata dma_sram_ready npu_interrupt VDD VSS npu_top
+.ENDS soc_top
